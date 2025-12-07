@@ -1,0 +1,116 @@
+import Navbar from "../components/Navbar";
+import { shoes, getColor } from "../lib/constants";
+import Button from "../components/Button";
+import { useMemo, useState } from "react";
+import { useCart } from "../context/UseCart";
+import { useParams } from "react-router-dom";
+
+export default function Product() {
+    const { cartItems, setCartItems, setIsCartOpen,setFavoriteItems,favoriteItems } = useCart();
+    const [selectedSize, setSelectedSize] = useState<number>()
+    const [sizeError, setSizeError] = useState(false)
+    const { id } = useParams();
+    const shoe = shoes.find((shoe) => shoe.id === id);
+    const shoeInCart = useMemo(() => cartItems.find((item) => item.id === shoe?.id && item.size === selectedSize), [cartItems, selectedSize, shoe])
+    const existingFavoriteIndex = useMemo(()=>favoriteItems.some((item) => item.name === shoe?.name),[favoriteItems,shoe])
+    const sizes = [36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+    if (!shoe) {
+        return (
+            <section className="h-screen bg-black flex justify-center items-center">
+                <Navbar />
+                <h1 className="text-white text-2xl">Product not found</h1>
+            </section>
+        )
+    }
+    
+    const addToCart = () => {
+        if (!selectedSize) {
+            setSizeError(true)
+            setTimeout(() => setSizeError(false), 2000)
+            return
+        }
+        setIsCartOpen(true)
+        setCartItems(prevItems => {
+            const existingItemIndex = prevItems.findIndex(
+                (item) => item.id === shoe.id && item.size === selectedSize
+            )
+            
+            if (existingItemIndex !== -1) {
+                const newItems = [...prevItems]
+                newItems[existingItemIndex] = {
+                    ...newItems[existingItemIndex],
+                    quantity: newItems[existingItemIndex].quantity + 1
+                }
+                return newItems
+            } else {
+                return [...prevItems, { 
+                    id: shoe.id,
+                    name: shoe.name,
+                    price: shoe.price,
+                    src: shoe.src,
+                    description: shoe.description,
+                    colors: shoe.colors,
+                    gender: shoe.gender,
+                    quantity: 1, 
+                    size: selectedSize
+                }]
+            }
+        })
+    }
+    const addToFavorite = () => {
+        if(existingFavoriteIndex){
+         return   
+        }
+        setFavoriteItems(prev => [...prev, shoe])   
+    }
+    return (
+        <section className="h-screen bg-black overflow-hidden">
+            <Navbar />
+            <div className="relative flex flex-col sm:flex-row justify-center items-center sm:gap-12 sm:mt-12 mt-10 h-[calc(100vh-3rem)]">
+                <div className="aspect-square sm:h-96 max-sm:w-full h-auto overflow-hidden">
+                    <img className="h-full w-full object-cover object-center" src={shoe.src} alt={shoe.name} />
+                </div>
+                <div className="flex flex-col sm:gap-4 gap-2 sm:w-1/4 w-full p-2">
+                    <h1>{shoe.name}</h1>
+                    <div className="flex flex-col sm:gap-1 gap-0.5">
+                        <p className="text-white/80">{shoe.description}</p>
+                        <h4 className="text-white text-xl">${shoe.price}</h4>
+                    </div>
+                    <div className="flex flex-col sm:gap-1 gap-0.5">
+                        <p className="text-white/80">Colors:</p>
+                        <div className="flex gap-1">
+                            {shoe.colors.map((color) => (
+                                <span key={color} className="sm:w-6 sm:h-6 w-5 h-5 border border-black rounded-full" style={{ backgroundColor: getColor(color) }}></span>
+                            ))}
+                        </div>
+                    </div>
+                    <div className="flex flex-col sm:gap-1 gap-0.5">
+                        <p className="text-white/80">Sizes:</p>
+                        {sizeError && (
+                            <p className="text-red-500 text-sm animate-pulse">Please select a size</p>
+                        )}
+                        <div className="flex gap-1 flex-wrap">
+                            {sizes.map((size) => (
+                               <button 
+                                    key={size}
+                                    onClick={() => setSelectedSize(size)} 
+                                    className={`px-5 py-1 rounded-xl transition-colors ${
+                                        selectedSize === size 
+                                            ? 'bg-black text-white border-2 border-white' 
+                                            : 'bg-white text-black hover:bg-black hover:text-white'
+                                    }`}
+                                >
+                                 <p>{size}</p>
+                               </button> 
+                            ))}
+                        </div>
+                    </div>
+                    <div className="flex justify-start items-center sm:gap-4 gap-2">
+                        <Button onClick={addToCart} type="primary">{shoeInCart ? "Added" : "Buy Now"}</Button>
+                        <Button onClick={addToFavorite} type="secondary">{existingFavoriteIndex ? "Added" : "Add to favorite"}</Button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    )
+}
