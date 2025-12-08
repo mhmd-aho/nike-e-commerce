@@ -69,10 +69,9 @@ export default function Card({shoe}: {shoe: Shoe}) {
                         className="sm:h-3/5 h-1/2 w-full overflow-hidden"
                         style={{ willChange: 'transform, opacity' }}
                     >
+                        <img onLoad={() => setLoaded(true)} src={shoe.src} alt={shoe.name} className={`w-full h-full object-cover object-center ${loaded ? 'opacity-100' : 'opacity-0'} `} />
                         {
-                            loaded ? (
-                                <img onLoad={() => setLoaded(true)} src={shoe.src} alt={shoe.name} className="w-full h-full object-cover object-center" />
-                            ) : (
+                            !loaded && (
                                 <div className="w-full h-full bg-white/5 animate-pulse"/>
                             )
                         }
