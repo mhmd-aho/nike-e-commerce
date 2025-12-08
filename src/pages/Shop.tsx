@@ -60,7 +60,7 @@ export default function Shop() {
                     <h1>Collection</h1>
                     <button onClick={() => setShowFilters(!showFilters)} className="flex justify-center items-center gap-2">
                         {!isMobile && <p className="text-white">{showFilters?'Hide':'Show'} filters</p>}
-                        <img className="sm:h-6 sm:w-6 h-5 w-5" src="./assets/icons/filters.svg" alt="filters" />
+                        <img className="sm:h-6 sm:w-6 h-5 w-5" src="/nike-e-commerce/assets/icons/filters.svg" alt="filters" />
                     </button>
                 </div>
                 <AnimatePresence mode="wait">

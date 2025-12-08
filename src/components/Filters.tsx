@@ -142,7 +142,7 @@ export default function Filters() {
             </div>
             <div className="flex flex-col gap-2 pl-4">
                 <div>
-                <h3 className="text-white flex justify-between items-center gap-2">Sort by <button onClick={() => setOpenSort(!openSort)} ><img src="./assets/icons/arrow.svg" alt="arrow" className={`${openSort ? 'rotate-180' : ''} transition-all duration-300 ease-in-out`} /></button></h3>
+                <h3 className="text-white flex justify-between items-center gap-2">Sort by <button onClick={() => setOpenSort(!openSort)} ><img src="/nike-e-commerce/assets/icons/arrow.svg" alt="arrow" className={`${openSort ? 'rotate-180' : ''} transition-all duration-300 ease-in-out`} /></button></h3>
                 <AnimatePresence>
                         {openSort && (
                             <motion.ul
@@ -176,7 +176,7 @@ export default function Filters() {
 
                 </div>
                 <div>
-                <h3 className="text-white flex justify-between items-center gap-2">Gender <button onClick={() => setOpenGender(!openGender)}><img src="./assets/icons/arrow.svg" alt="arrow" className={`${openGender ? 'rotate-180' : ''} transition-all duration-300 ease-in-out`} /></button></h3>
+                <h3 className="text-white flex justify-between items-center gap-2">Gender <button onClick={() => setOpenGender(!openGender)}><img src="/nike-e-commerce/assets/icons/arrow.svg" alt="arrow" className={`${openGender ? 'rotate-180' : ''} transition-all duration-300 ease-in-out`} /></button></h3>
                 <AnimatePresence>
                     {openGender && (
                         <motion.ul
@@ -210,7 +210,7 @@ export default function Filters() {
                 </AnimatePresence>
                 </div>
                 <div>
-                <h3 className="text-white flex justify-between items-center gap-2">Colors <img onClick={() => setOpenColor(!openColor)} className={`${openColor ? 'rotate-180' : ''} transition-all duration-300 ease-in-out`} src="./assets/icons/arrow.svg" alt="arrow" /></h3>
+                <h3 className="text-white flex justify-between items-center gap-2">Colors <img onClick={() => setOpenColor(!openColor)} className={`${openColor ? 'rotate-180' : ''} transition-all duration-300 ease-in-out`} src="/nike-e-commerce/assets/icons/arrow.svg" alt="arrow" /></h3>
                 <AnimatePresence>
                     {
                         openColor && (
@@ -240,7 +240,7 @@ export default function Filters() {
                 </AnimatePresence>
                 </div>
                 <div>
-                    <h3 className="text-white flex justify-between items-center gap-2">Price range <button onClick={() => setOpenPrice(!openPrice)}><img src="./assets/icons/arrow.svg" alt="arrow" className={`${openPrice ? 'rotate-180' : ''} transition-all duration-300 ease-in-out`} /></button></h3>
+                    <h3 className="text-white flex justify-between items-center gap-2">Price range <button onClick={() => setOpenPrice(!openPrice)}><img src="/nike-e-commerce/assets/icons/arrow.svg" alt="arrow" className={`${openPrice ? 'rotate-180' : ''} transition-all duration-300 ease-in-out`} /></button></h3>
                     <AnimatePresence>
                         {
                             openPrice && (

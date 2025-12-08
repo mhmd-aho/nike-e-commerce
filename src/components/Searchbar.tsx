@@ -78,7 +78,7 @@ export default function Searchbar({
         }}
       >
         <img
-          src="./assets/icons/search.svg"
+          src="/nike-e-commerce/assets/icons/search.svg"
           alt="Search Icon"
           className="h-4 w-auto"
         />
@@ -128,7 +128,7 @@ export default function Searchbar({
   ) : (
     <div className="bg-white flex justify-between items-center rounded-3xl h-full w-52 p-2 px-6">
       <img
-        src="./assets/icons/search-black.svg"
+        src="/nike-e-commerce/assets/icons/search-black.svg"
         alt="Search Icon"
         className="h-full w-auto"
       />

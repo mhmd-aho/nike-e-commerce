@@ -48,7 +48,7 @@ export default function Navbar() {
     return (
         <nav className="fixed top-0 left-0 w-full bg-black flex items-center justify-between p-2 sm:h-12 h-10 z-50">
             <Link to="/" className="w-1/4 h-full">
-                <img src="./assets/icons/logo.svg" alt="Nike Logo" className="sm:h-6 h-4 w-auto" />
+                <img src="/nike-e-commerce/assets/icons/logo.svg" alt="Nike Logo" className="sm:h-6 h-4 w-auto" />
             </Link>
             {
                 !isMobile && (
@@ -62,7 +62,7 @@ export default function Navbar() {
             <div className="flex items-center sm:gap-4 gap-2 h-full">
                 <Searchbar isMobile={isMobile} setIsSearchOpen={setIsSearchOpen} isSearchOpen={isSearchOpen} setIsCartOpen={setIsCartOpen} setIsMobileNavOpen={setIsMobileNavOpen} setIsFavoriteOpen={setIsFavoriteOpen} />
                 <div className="flex items-center gap-2 h-full">
-                    <img src='./assets/icons/mdi_heart-outline.svg' onClick={() =>{
+                    <img src='/nike-e-commerce/assets/icons/mdi_heart-outline.svg' onClick={() =>{
                         if(!isFavoriteOpen){
                             setIsMobileNavOpen(false);
                             setIsSearchOpen(false)
@@ -91,7 +91,7 @@ export default function Navbar() {
                             setIsSearchOpen(false)
                         }
                         setIsCartOpen(prev => !prev)}}>
-                        <img src="./assets/icons/cart.svg" alt="Shopping Cart" className="sm:h-5 h-4 w-auto" />
+                        <img src="/nike-e-commerce/assets/icons/cart.svg" alt="Shopping Cart" className="sm:h-5 h-4 w-auto" />
                         {
                         cartItems.length > 0 && (
                             <div  className="sm:w-4 sm:h-4 w-3 h-3 bg-accent rounded-full border-2 border-black absolute sm:-top-1.5 sm:-right-1.5 -top-1 -right-1 flex justify-center items-center ">
@@ -125,7 +125,7 @@ export default function Navbar() {
                                 }
                                 setIsMobileNavOpen(prev => !prev)
                             }}>
-                                <img src="./assets/icons/humber.svg" alt="Menu" className="h-3 w-auto" />
+                                <img src="/nike-e-commerce/assets/icons/humber.svg" alt="Menu" className="h-3 w-auto" />
                             </button>
                         )
                     }
