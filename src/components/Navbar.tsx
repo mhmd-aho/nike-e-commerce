@@ -1,6 +1,6 @@
 import Searchbar from "./Searchbar";
 import MobileNav from "./MobileNav";
-import { Link, useLocation } from "react-router-dom";
+import { NavLink, type NavLinkRenderProps} from "react-router-dom";
 import { useState,useEffect } from "react";
 import Cart from "./Cart";
 import { useCart } from "../context/UseCart";
@@ -43,20 +43,22 @@ export default function Navbar() {
             window.removeEventListener('resize', handleResize)
         }
     }, [])
-    const location = useLocation();
-    const path = location.pathname;
+    const linkClasses =
+  "px-4 py-1 rounded-full font-inter text-white transition-all duration-200 hover:text-white/80 " +
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 " +
+  "focus-visible:ring-offset-2 focus-visible:ring-offset-black";
     return (
-        <nav className="fixed top-0 left-0 w-full bg-black flex items-center justify-between p-2 sm:h-12 h-10 z-50">
-            <Link to="/" className="w-1/4 h-full">
+        <div className="fixed top-0 left-0 w-full bg-black flex items-center justify-between p-2 sm:h-12 h-10 z-50">
+            <NavLink to="/" className="w-1/4 h-full">
                 <img src="/assets/icons/logo.svg" alt="Nike Logo" className="sm:h-6 h-4 w-auto" />
-            </Link>
+            </NavLink>
             {
                 !isMobile && (
-                        <ul className="flex space-x-6">
-                            <Link to="/" className={`transition-all duration-200 px-4 py-1  rounded-full font-inter text-white hover:text-white/80 ${path === "/"  && "bg-white/20" }`}>Home</Link>
-                            <Link to="/shop" className={`transition-all duration-200 px-4 py-1  rounded-full font-inter text-white hover:text-white/80 ${path === "/shop" && "bg-white/20"}`}>Shop</Link>
-                            <Link to="/about" className={`transition-all duration-200 px-4 py-1  rounded-full font-inter text-white hover:text-white/80 ${path === "/about" && "bg-white/20 "}`}>About</Link>
-                        </ul>
+                        <nav aria-label="main navigation" className="flex space-x-6">
+                            <NavLink to="/" className={({ isActive }:NavLinkRenderProps) =>`${linkClasses} ${isActive ? "bg-white/20" : ""}`}>Home</NavLink>
+                            <NavLink to="/shop" className={({ isActive }:NavLinkRenderProps) =>`${linkClasses} ${isActive ? "bg-white/20" : ""}`}>Shop</NavLink>
+                            <NavLink to="/about" className={({ isActive }:NavLinkRenderProps) =>`${linkClasses} ${isActive ? "bg-white/20" : ""}`}>About</NavLink>
+                        </nav>
                 )
             }
             <div className="flex items-center sm:gap-4 gap-2 h-full">
@@ -146,6 +148,6 @@ export default function Navbar() {
                     </AnimatePresence>
                 </div>
             </div>
-        </nav>
+        </div>
     )
 }

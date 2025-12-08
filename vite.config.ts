@@ -12,5 +12,5 @@ export default defineConfig({
       },
     }),
   ],
-  base: process.env.VITE_BASE_PATH || '/nike-e-commerce',
+  // base: process.env.VITE_BASE_PATH || '/nike-e-commerce',
 })
