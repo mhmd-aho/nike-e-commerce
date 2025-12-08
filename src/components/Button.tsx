@@ -1,11 +1,12 @@
 import { tv } from "tailwind-variants"
 import { motion } from "motion/react"
-interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "type"> {
+interface ButtonProps {
     children: React.ReactNode
-    type: "primary" | "secondary" 
+    type: "primary" | "secondary"
+    onClick?: () => void
 }
 
-export default function Button({children, type, ...props}: ButtonProps) {
+export default function Button({children, type, onClick}: ButtonProps) {
     const button = tv({
         base: "font-inter font-medium w-full",
         variants: {
@@ -16,7 +17,7 @@ export default function Button({children, type, ...props}: ButtonProps) {
         }
     })
     return (
-        <motion.button whileTap={{ scale: 0.9 }} whileHover={{ scale: 1.1 }} className={button({type: type})} {...props}>
+        <motion.button onClick={onClick} whileTap={{ scale: 0.9 }} whileHover={{ scale: 1.1 }} className={button({type: type})}>
             {children}
         </motion.button>
     )

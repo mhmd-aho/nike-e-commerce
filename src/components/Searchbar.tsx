@@ -9,7 +9,7 @@ const popupVariants = {
         y:0,
         transition:{
             duration:0.5,
-            ease:"easeOut"
+            ease:[0, 0, 0.58, 1] as const
         }
     },
     hidePopup: {
@@ -17,7 +17,7 @@ const popupVariants = {
         y:-200,
         transition:{
             duration:0.4,
-            ease:"easeIn"
+            ease:[0.42, 0, 1, 1] as const
         }
       }
     }
@@ -60,7 +60,9 @@ export default function Searchbar({
   }, [shoe, isMobile, setIsCartOpen, setIsMobileNavOpen, setIsFavoriteOpen]);
   useEffect(()=>{
     if(!isSearchOpen){
-      setShoe("")
+      setTimeout(() => {
+        setShoe("")
+      }, 200);
     }
   },[isSearchOpen,setShoe])
   return isMobile ? (

@@ -85,7 +85,12 @@ export default function Filters() {
     const [openColor, setOpenColor] = useState(true);
     const handleFilterChange = (filter:Filter)=>{
       const isActive = typeof filter.value === 'object' ? 
-      filters.some(f=>f.type === filter.type && f.value.min === filter.value.min && f.value.max === filter.value.max) : 
+      filters.some(f=>{
+        if(f.type === filter.type && typeof f.value === 'object' && typeof filter.value === 'object'){
+          return f.value.min === filter.value.min && f.value.max === filter.value.max
+        }
+        return false
+      }) : 
       filters.some(f=>f.type === filter.type && f.value === filter.value)
       if(isActive){
         setFilters(perv=>perv.filter(f => f.type !== filter.type && f.value !== filter.value))
