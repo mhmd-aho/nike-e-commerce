@@ -1,7 +1,7 @@
 import Navbar from "../components/Navbar";
 import Filters from "../components/Filters";
 import Card from "../components/Card";
-import { Activity, useEffect, useState} from "react";
+import { useEffect, useState} from "react";
 import { useCart } from "../context/UseCart";
 import { AnimatePresence, motion } from "motion/react";
 
