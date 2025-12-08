@@ -17,7 +17,7 @@ export default function Home() {
     </div>
     <div className="h-fit flex flex-col justify-center gap-3 sm:justify-around items-baseline pb-5 sm:px-3 ">
       <h2 className="text-white">Feauters</h2>
-      <div className="grid grid-cols-2 sm:grid-cols-4 sm:gap-8 gap-4 sm:w-3/4 w-full self-center" >
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:gap-8 gap-4 lg:w-3/4 w-full self-center" >
         <Card shoe={bestShoes[0]} />
         <Card shoe={bestShoes[1]} />
         <Card shoe={bestShoes[2]} />

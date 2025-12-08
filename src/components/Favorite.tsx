@@ -12,11 +12,11 @@ export default function Favorite() {
                 ) : (
                     <>
                         <div className="flex-1 overflow-y-auto p-4 space-y-3">
-                            {favoriteItems.map((item, index) => (
+                            {favoriteItems.map((item) => (
                                 <Link
                                 to={`/product/${item.id}`}
                                 className="flex justify-start items-start gap-3 w-full border-b border-black p-2 hover:bg-black/10"
-                                key={index}
+                                key={item.id}
                             >
                                 <img className="w-16 h-16" src={item.src} alt="shoe" />
                                 <div>

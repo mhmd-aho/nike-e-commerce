@@ -218,9 +218,9 @@ export default function Filters() {
                             style={{ willChange: 'transform, opacity' }}
                             >
                             {
-                                colors.map((color, index) => (
+                                colors.map((color) => (
                                     <motion.button
-                                        key={index}
+                                        key={color}
                                         variants={colorButtonVariants}
                                         whileHover={{ scale: 1.15, transition: { duration: 0.2 } }}
                                         whileTap={{ scale: 0.9 }}

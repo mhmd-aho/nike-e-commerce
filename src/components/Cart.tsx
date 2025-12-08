@@ -23,8 +23,8 @@ export default function Cart() {
             ) : (
                 <>
                     <div className="flex-1 overflow-y-auto p-4 space-y-3">
-                        {cartItems.map((item,index) => (
-                            <div key={index} className="flex items-center gap-3 border-b border-black/10 pb-3">
+                        {cartItems.map((item) => (
+                            <div key={`${item.id}-${item.size}`} className="flex items-center gap-3 border-b border-black/10 pb-3">
                                 <img 
                                     src={item.src} 
                                     alt={item.name} 

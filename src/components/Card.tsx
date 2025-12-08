@@ -61,7 +61,7 @@ export default function Card({shoe}: {shoe: Shoe}) {
         name = name.slice(0, 15) + '...'
     }
     return (
-           <Link onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} to={`/product/${shoe.id}`} className="relative w-full h-72 sm:h-96 shadow-xl flex flex-col overflow-hidden origin-right">
+           <Link onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} to={`/product/${shoe.id}`} className="relative w-full h-72 sm:h-80 lg:h-96 shadow-xl flex flex-col overflow-hidden origin-right">
                     <motion.div 
                         variants={imgVariants} 
                         animate={isHovered ? 'hover' : 'noHover'} 

@@ -64,27 +64,27 @@ export default function Product() {
         setFavoriteItems(prev => [...prev, shoe])   
     }
     return (
-        <section className="h-screen bg-black overflow-hidden">
+        <section className="h-[calc(100vh-2.5rem)] lg:h-[calc(100vh-3rem)] sm:h-[calc(150vh-3rem)]  lg:mt-12 mt-10 bg-black overflow-hidden">
             <Navbar />
-            <div className="relative flex flex-col sm:flex-row justify-center items-center sm:gap-12 sm:mt-12 mt-10 h-[calc(100vh-3rem)]">
-                <div className="aspect-square sm:h-96 max-sm:w-full h-auto overflow-hidden">
+            <div className="relative flex flex-col lg:flex-row justify-center items-center lg:gap-12 h-full">
+                <div className="aspect-square lg:h-96  max-lg:w-full h-auto overflow-hidden">
                     <img className="h-full w-full object-cover object-center" src={shoe.src} alt={shoe.name} />
                 </div>
-                <div className="flex flex-col sm:gap-4 gap-2 sm:w-1/4 w-full p-2">
+                <div className="flex flex-col lg:gap-4 gap-2 lg:w-1/4 w-full p-2">
                     <h1>{shoe.name}</h1>
-                    <div className="flex flex-col sm:gap-1 gap-0.5">
+                    <div className="flex flex-col lg:gap-1 gap-0.5">
                         <p className="text-white/80">{shoe.description}</p>
                         <h4 className="text-white text-xl">${shoe.price}</h4>
                     </div>
-                    <div className="flex flex-col sm:gap-1 gap-0.5">
+                    <div className="flex flex-col lg:gap-1 gap-0.5">
                         <p className="text-white/80">Colors:</p>
                         <div className="flex gap-1">
                             {shoe.colors.map((color) => (
-                                <span key={color} className="sm:w-6 sm:h-6 w-5 h-5 border border-black rounded-full" style={{ backgroundColor: getColor(color) }}></span>
+                                <span key={color} className="lg:w-6 lg:h-6 w-5 h-5 border border-black rounded-full" style={{ backgroundColor: getColor(color) }}></span>
                             ))}
                         </div>
                     </div>
-                    <div className="flex flex-col sm:gap-1 gap-0.5">
+                    <div className="flex flex-col lg:gap-1 gap-0.5">
                         <p className="text-white/80">Sizes:</p>
                         {sizeError && (
                             <p className="text-red-500 text-sm animate-pulse">Please select a size</p>
@@ -105,7 +105,7 @@ export default function Product() {
                             ))}
                         </div>
                     </div>
-                    <div className="flex justify-start items-center sm:gap-4 gap-2">
+                    <div className="flex justify-start items-center lg:gap-4 gap-2">
                         <Button onClick={addToCart} type="primary">{shoeInCart ? "Added" : "Buy Now"}</Button>
                         <Button onClick={addToFavorite} type="secondary">{existingFavoriteIndex ? "Added" : "Add to favorite"}</Button>
                     </div>

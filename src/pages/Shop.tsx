@@ -41,8 +41,8 @@ const containerVariants = {
 
 export default function Shop() {
     const { displayShoes } = useCart();
-    const [isMobile, setIsMobile] = useState(window.innerWidth < 430)
-    const [showFilters, setShowFilters] = useState(isMobile ? false : true);
+    const [isMobile, setIsMobile] = useState(()=>window.innerWidth < 430)
+    const [showFilters, setShowFilters] = useState(()=>isMobile ? false : true);
     useEffect(() => {
         const handleResize = () => {
             setIsMobile(window.innerWidth < 430)
@@ -55,7 +55,7 @@ export default function Shop() {
     return (
         <section className="h-screen bg-black ">
             <Navbar  />
-            <div className="pt-12 overflow-hidden grid sm:grid-cols-5 grid-cols-2 grid-rows-[1fr_12fr] sm:gap-x-2 h-screen sm:px-4 px-3">
+            <div className="pt-12 overflow-hidden grid lg:grid-cols-5 sm:grid-cols-3 grid-cols-2 grid-rows-[1fr_12fr] lg:gap-x-2 sm:gap-x-1 h-screen lg:px-4 px-3">
                 <div className="col-span-5 row-span-1 flex justify-between items-center">
                     <h1>Collection</h1>
                     <button onClick={() => setShowFilters(!showFilters)} className="flex justify-center items-center gap-2">
@@ -64,7 +64,8 @@ export default function Shop() {
                     </button>
                 </div>
                 <AnimatePresence mode="wait">
-                  <Activity mode={showFilters?'visible':'hidden'}>
+                  {
+                    showFilters && (
                         <motion.div
                             key="filters"
                             variants={filterVariants}
@@ -76,11 +77,12 @@ export default function Shop() {
                         >
                             <Filters />
                         </motion.div>
-                  </Activity>
+                    )
+                }
                 </AnimatePresence>
                 <motion.div 
                     layout
-                    className={`${showFilters?'sm:col-span-4 max-sm:hidden':'sm:col-span-5 max-sm:col-span-2'} row-start-2 grid grid-cols-2 sm:grid-cols-3  w-full  sm:gap-8 gap-4 overflow-y-auto`}
+                    className={`${showFilters?'sm:col-span-4 max-sm:hidden':'sm:col-span-5 max-sm:col-span-2'} row-start-2 grid grid-cols-2 sm:grid-cols-3  w-full  lg:gap-8 gap-4 overflow-y-auto`}
                     variants={containerVariants}
                     initial="hidden"
                     animate="visible"

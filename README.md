@@ -1,75 +1,85 @@
-# React + TypeScript + Vite
+# 👟 Nike E-Commerce
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern **Nike-style e-commerce web app** built with **React, TypeScript, Tailwind CSS, and Motion**, focused on creating smooth user experiences through animations, responsive layouts, and real-world shopping features.
 
-Currently, two official plugins are available:
+This project showcases real frontend development practices including advanced filtering, animated UI interactions, cart management, and clean component architecture.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🚀 Live Demo
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+https://your-demo-link.vercel.app
 
-Note: This will impact Vite dev & build performances.
 
-## Expanding the ESLint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 🛍 Product Experience
+- Dynamic product grid with hover animations
+- Individual product pages including:
+  - Images
+  - Color variants
+  - Size selection
+  - Cart validation
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 🔎 Advanced Filtering
+- Filter products by:
+  - Price range
+  - Gender (Men / Women / Unisex)
+  - Sorting (Low → High / High → Low)
+- Animated filter panels using **Motion**
+- Real-time product updates
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 🛒 Shopping Cart
+- Add / remove items
+- Multi-variant items (same shoe in different sizes)
+- Automatic quantity updates
+- Live total calculation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### ❤️ Favorites Wishlist
+- Save favorite items
+- Dedicated animated favorites popup
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 📱 Fully Responsive
+- Desktop navigation
+- Mobile navigation drawer
+- Adaptive layouts for all screen sizes
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 🎬 Motion Animations
+Powered by **Motion**:
+- Grid layout reflows
+- Filter panel transitions
+- Button micro-interactions
+- Product card hover effects
+- Animated modal popups
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+## 🛠 Tech Stack
+
+- **React + TypeScript**
+- **Vite**
+- **Tailwind CSS**
+- **Motion**
+- **Tailwind Variants**
+- **React Router**
+- **Context API**
+
+---
+
+## 🧠 Architecture Summary
+
+✅ Typed components & context providers  
+✅ Reusable animation variants  
+✅ Centralized cart & filter state via Context API  
+✅ Clean file separation:
+
+src/
+├── components/
+├── pages/
+├── context/
+├── lib/
+└── assets/
+
+✅ Motion `layout` animations  
+✅ Discriminated unions for filtering logic  
+✅ Fully responsive UI system
