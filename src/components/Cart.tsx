@@ -39,7 +39,7 @@ export default function Cart() {
                                 </div>
                                 <div className="flex">
                                     <p>({item.quantity})</p>
-                                    <button onClick={()=>deleteItem(item.id,item.size)}><img src="/nike-e-commerce/assets/icons/trash.svg" alt="trash" className="h-5" /></button>
+                                    <button onClick={()=>deleteItem(item.id,item.size)}><img src="/assets/icons/trash.svg" alt="trash" className="h-5" /></button>
                                 </div>
                             </div>
                         ))}
