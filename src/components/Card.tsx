@@ -66,15 +66,15 @@ export default function Card({shoe}: {shoe: Shoe}) {
                     <motion.div 
                         variants={imgVariants} 
                         animate={isHovered ? 'hover' : 'noHover'} 
-                        className="sm:h-3/5 h-1/2 w-full overflow-hidden"
+                        className="relative sm:h-3/5 h-1/2 w-full overflow-hidden"
                         style={{ willChange: 'transform, opacity' }}
                     >
-                        <img onLoad={() => setLoaded(true)} src={shoe.src} alt={shoe.name} className={`w-full h-full object-cover object-center ${loaded ? 'opacity-100' : 'opacity-0'} `} />
                         {
                             !loaded && (
-                                <div className="w-full h-full bg-white/5 animate-pulse"/>
+                                <div className="absolute inset-0 bg-white/5 animate-pulse"/>
                             )
                         }
+                        <img loading="lazy" onLoad={() => setLoaded(true)} src={shoe.src} alt={shoe.name} className={`w-full h-full object-cover object-center ${loaded ? 'opacity-100' : 'opacity-0'} `} />
                     </motion.div>
                     <motion.div 
                         variants={textVariants} 
