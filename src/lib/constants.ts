@@ -27,7 +27,7 @@ export const shoes: Shoe[] = [
     colors: ['black', 'white'],
     price: 145,
     gender: 'men',
-    src: "/src/assets/img/M-Air-Force-1-'07-black-white.webp",
+    src: "./assets/img/M-Air-Force-1-'07-black-white.webp",
     id: "air-force-1-'07"
   },
   {
@@ -36,7 +36,7 @@ export const shoes: Shoe[] = [
     colors: ['white', 'black', 'gray'],
     price: 189,
     gender: 'men',
-    src: '/src/assets/img/M-Air-Jordan-1-GORE-TEX-white-black-gray.webp',
+    src: './assets/img/M-Air-Jordan-1-GORE-TEX-white-black-gray.webp',
     id: 'air-jordan-1-gore-tex'
   },
   {
@@ -45,7 +45,7 @@ export const shoes: Shoe[] = [
     colors: ['red', 'black', 'white'],
     price: 167,
     gender: 'men',
-    src: '/src/assets/img/M-Air-Jordan-1-Mid-red-black-white.webp',
+    src: './assets/img/M-Air-Jordan-1-Mid-red-black-white.webp',
     id: 'air-jordan-1-mid'
   },
   {
@@ -54,7 +54,7 @@ export const shoes: Shoe[] = [
     colors: ['white', 'gray', 'black'],
     price: 198,
     gender: 'men',
-    src: '/src/assets/img/M-Air-Jordan-4-Retro-white-gray-black.webp',
+    src: './assets/img/M-Air-Jordan-4-Retro-white-gray-black.webp',
     id: 'air-jordan-4'
   },
   {
@@ -63,7 +63,7 @@ export const shoes: Shoe[] = [
     colors: ['green', 'gray', 'white'],
     price: 134,
     gender: 'men',
-    src: '/src/assets/img/M-Air-Max-1-green-gray-white.webp',
+    src: './assets/img/M-Air-Max-1-green-gray-white.webp',
     id: 'air-max-1'
   },
   {
@@ -72,7 +72,7 @@ export const shoes: Shoe[] = [
     colors: ['white', 'orange'],
     price: 156,
     gender: 'men',
-    src: '/src/assets/img/M-Air-Max-1-Ultra-white-orange.webp',
+    src: './assets/img/M-Air-Max-1-Ultra-white-orange.webp',
     id: 'air-max-1-ultra'
   },
   {
@@ -81,7 +81,7 @@ export const shoes: Shoe[] = [
     colors: ['babyblue'],
     price: 142,
     gender: 'men',
-    src: '/src/assets/img/M-Air-Max-90-babyBlue.webp',
+    src: './assets/img/M-Air-Max-90-babyBlue.webp',
     id: 'air-max-90'
   },
   {
@@ -90,7 +90,7 @@ export const shoes: Shoe[] = [
     colors: ['black', 'white'],
     price: 87,
     gender: 'men',
-    src: '/src/assets/img/M-Basketball-Shoe-black-white.webp',
+    src: './assets/img/M-Basketball-Shoe-black-white.webp',
     id: 'basketball-shoe'
   },
   {
@@ -99,7 +99,7 @@ export const shoes: Shoe[] = [
     colors: ['black'],
     price: 112,
     gender: 'men',
-    src: '/src/assets/img/M-EXP-X14-black.webp',
+    src: './assets/img/M-EXP-X14-black.webp',
     id: 'exp-x14'
   },
   {
@@ -108,7 +108,7 @@ export const shoes: Shoe[] = [
     colors: ['red', 'white'],
     price: 95,
     gender: 'men',
-    src: '/src/assets/img/M-Free-RN-Flyknit-red-white.webp',
+    src: './assets/img/M-Free-RN-Flyknit-red-white.webp',
     id: 'free-rn-flyknit'
   },
   {
@@ -117,7 +117,7 @@ export const shoes: Shoe[] = [
     colors: ['black', 'white'],
     price: 78,
     gender: 'men',
-    src: '/src/assets/img/M-Legend-Essential-2-black-white.webp',
+    src: './assets/img/M-Legend-Essential-2-black-white.webp',
     id: 'legend-essential-2'
   },
   {
@@ -126,7 +126,7 @@ export const shoes: Shoe[] = [
     colors: ['neongreen', 'white'],
     price: 123,
     gender: 'men',
-    src: '/src/assets/img/M-SuperRep-Go-neonGreen-white.webp',
+    src: './assets/img/M-SuperRep-Go-neonGreen-white.webp',
     id: 'superrep-go'
   },
   {
@@ -135,7 +135,7 @@ export const shoes: Shoe[] = [
     colors: ['white', 'blue'],
     price: 138,
     gender: 'both',
-    src: '/src/assets/img/U-AIR-FORCE-1-LOW-CANVAS-white-blue.avif',
+    src: './assets/img/U-AIR-FORCE-1-LOW-CANVAS-white-blue.avif',
     id: 'air-force-1-low-canvas'
   },
   {
@@ -144,7 +144,7 @@ export const shoes: Shoe[] = [
     colors: ['white'],
     price: 151,
     gender: 'both',
-    src: '/src/assets/img/U-Air-Force-1-Mid-white.webp',
+    src: './assets/img/U-Air-Force-1-Mid-white.webp',
     id: 'air-force-1-mid'
   },
   {
@@ -153,7 +153,7 @@ export const shoes: Shoe[] = [
     colors: ['white'],
     price: 147,
     gender: 'both',
-    src: '/src/assets/img/U-Air-Force-1-white.webp',
+    src: './assets/img/U-Air-Force-1-white.webp',
     id: 'air-force-1'
   },
   {
@@ -162,7 +162,7 @@ export const shoes: Shoe[] = [
     colors: ['white', 'babyblue'],
     price: 192,
     gender: 'both',
-    src: '/src/assets/img/U-AIR-JORDAN-12-RETRO-white-blue.avif',
+    src: './assets/img/U-AIR-JORDAN-12-RETRO-white-blue.avif',
     id: 'air-jordan-12'
   },
   {
@@ -171,7 +171,7 @@ export const shoes: Shoe[] = [
     colors: ['beige', 'white'],
     price: 185,
     gender: 'both',
-    src: '/src/assets/img/U-AIR-JORDAN-4-RETRO-beige-white.avif',
+    src: './assets/img/U-AIR-JORDAN-4-RETRO-beige-white.avif',
     id: 'air-jordan-4'
   },
   {
@@ -180,7 +180,7 @@ export const shoes: Shoe[] = [
     colors: ['blue','gray'],
     price: 163,
     gender: 'both',
-    src: '/src/assets/img/U-AIR-MAX-PLUS-G-blue.avif',
+    src: './assets/img/U-AIR-MAX-PLUS-G-blue.avif',
     id: 'air-max-plus-g'
   },
   {
@@ -189,7 +189,7 @@ export const shoes: Shoe[] = [
     colors: ['pruple', 'black'],
     price: 129,
     gender: 'both',
-    src: "/src/assets/img/U-AIR-PEGASUS-'89-pruple-black.avif",
+    src: "./assets/img/U-AIR-PEGASUS-'89-pruple-black.avif",
     id: "air-pegasus-'89"
   },
   {
@@ -198,7 +198,7 @@ export const shoes: Shoe[] = [
     colors: ['black', 'blue', 'purple'],
     price: 174,
     gender: 'both',
-    src: '/src/assets/img/U-DUNK-LOW-RETRO-black-blue-purple.avif',
+    src: './assets/img/U-DUNK-LOW-RETRO-black-blue-purple.avif',
     id: 'dunk-low'
   },
   {
@@ -207,7 +207,7 @@ export const shoes: Shoe[] = [
     colors: ['beige', 'white'],
     price: 168,
     gender: 'both',
-    src: '/src/assets/img/U-DUNK-LOW-RETRO-SE-beige-white.avif',
+    src: './assets/img/U-DUNK-LOW-RETRO-SE-beige-white.avif',
     id: 'dunk-low'
   },
   {
@@ -216,7 +216,7 @@ export const shoes: Shoe[] = [
     colors: ['white'],
     price: 141,
     gender: 'both',
-    src: '/src/assets/img/U-ZOOM-VOMERO-5-white.avif',
+    src: './assets/img/U-ZOOM-VOMERO-5-white.avif',
     id: 'zoom-vomero-5'
   },
   {
@@ -225,7 +225,7 @@ export const shoes: Shoe[] = [
     colors: ['pink', 'babyblue', 'yellow'],
     price: 158,
     gender: 'women',
-    src: '/src/assets/img/W-Air-Force-1-Shadow-pink-babyBlue-yellow-girl.webp',
+    src: './assets/img/W-Air-Force-1-Shadow-pink-babyBlue-yellow-girl.webp',
     id: 'air-force-1'
   },
   {
@@ -234,7 +234,7 @@ export const shoes: Shoe[] = [
     colors: ['white', 'yellow', 'babyblue'],
     price: 183,
     gender: 'women',
-    src: '/src/assets/img/W-AIR-JORDAN-3-RETRO-white-yellow-babyBlue.avif',
+    src: './assets/img/W-AIR-JORDAN-3-RETRO-white-yellow-babyBlue.avif',
     id: 'air-jordan-3'
   },
   {
@@ -243,7 +243,7 @@ export const shoes: Shoe[] = [
     colors: ['black', 'beige', 'white'],
     price: 149,
     gender: 'women',
-    src: '/src/assets/img/W-AIR-MAX-90-black-beige-white.avif',
+    src: './assets/img/W-AIR-MAX-90-black-beige-white.avif',
     id: 'air-max-90-2'
   },
   {
@@ -252,7 +252,7 @@ export const shoes: Shoe[] = [
     colors: ['pink', 'black', 'orange'],
     price: 136,
     gender: 'women',
-    src: '/src/assets/img/W-AIR-ZOOM-PEGASUS-41-pink-black-orange.avif',
+    src: './assets/img/W-AIR-ZOOM-PEGASUS-41-pink-black-orange.avif',
     id: 'air-zoom-pegasus-41'
   },
   {
@@ -261,7 +261,7 @@ export const shoes: Shoe[] = [
     colors: ['pink', 'purple'],
     price: 171,
     gender: 'women',
-    src: '/src/assets/img/W-DUNK-LOW-pink-purple.avif',
+    src: './assets/img/W-DUNK-LOW-pink-purple.avif',
     id: 'dunk-low'
   },
   {
@@ -270,7 +270,7 @@ export const shoes: Shoe[] = [
     colors: ['red'],
     price: 102,
     gender: 'women',
-    src: '/src/assets/img/W-METCON-10-red.avif',
+    src: './assets/img/W-METCON-10-red.avif',
     id: 'metcon-10'
   },
   {
@@ -279,7 +279,7 @@ export const shoes: Shoe[] = [
     colors: ['silver', 'pink'],
     price: 118,
     gender: 'women',
-    src: '/src/assets/img/W-P-6000-silver-pink.avif',
+    src: './assets/img/W-P-6000-silver-pink.avif',
     id: 'p-6000'
   },
   {
@@ -288,7 +288,7 @@ export const shoes: Shoe[] = [
     colors: ['pink'],
     price: 127,
     gender: 'women',
-    src: '/src/assets/img/W-PEGASUS-PREMIUM-pink.avif',
+    src: './assets/img/W-PEGASUS-PREMIUM-pink.avif',
     id: 'pegasus-premium'
   }
 ]
