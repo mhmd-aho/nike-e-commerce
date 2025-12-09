@@ -107,7 +107,7 @@ export default function Searchbar({
                       className="flex justify-start items-start gap-3 w-full border-b border-black p-2 hover:bg-black/10"
                       key={index}
                     >
-                      <img className="w-16 h-16" src={item.src} alt="shoe" />
+                      <img className="w-16 h-16 object-cover object-center" src={item.src} alt="shoe" />
                       <div>
                         <h3 className="text-black">
                           {item.name.length > 15
@@ -156,7 +156,13 @@ export default function Searchbar({
                   className="flex justify-start items-start gap-3 w-full border-b border-black p-2 hover:bg-black/10"
                   key={index}
                 >
-                  <img className="w-16 h-16" src={item.src} alt="shoe" />
+                  <div className="w-20 h-20 overflow-hidden rounded">
+                      <img 
+                        src={item.src} 
+                        alt={item.name} 
+                        className="w-20 h-20 object-cover object-center"
+                      />
+                  </div>
                   <div>
                     <h3 className="text-black">
                       {item.name.length > 15

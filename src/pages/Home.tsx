@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <section className="bg-black min-h-screenw-full flex flex-col gap-6 ">
       <Navbar />
-      <div style={{ backgroundImage: 'url(/assets/img/background.webp)' }} className="sm:h-[calc(100vh-3rem)] sm:mt-12 h-screen mt-10 flex flex-col justify-center items-center text-white sm:gap-6 gap-2 bg-fit bg-center">
+      <div style={{ backgroundImage: 'url(/assets/img/background.webp)' }} className="sm:h-[calc(100vh-3rem)] sm:mt-12 h-screen mt-10 flex flex-col justify-center items-center text-white sm:gap-6 gap-2 bg-fit bg-center bg-no-repeat">
         <h1 className="text-center">Experience Nike Like <br /> Never Before</h1>
         <div className="flex gap-2">
           <Link to="/product/air-jordan-1-mid"><Button type="primary">Buy Now</Button></Link>

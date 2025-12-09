@@ -3,6 +3,7 @@ import {useCart} from "../context/UseCart";
 import { useState, useEffect } from "react";
 import type { Shoe } from "../lib/constants";
 import {motion,AnimatePresence} from 'motion/react'
+import { getColorKey } from "../lib/constants";
 const colorsVariants = {
   showFilters: {
     transition: {
@@ -75,7 +76,7 @@ const liVariants = {
   }
 };
 
-type Filter = {type:'sort',value:string} | {type:'gender',value:string} | {type:'price',value:{min:number,max:number}}
+type Filter = {type:'sort',value:string} | {type:'gender',value:string} | {type:'price',value:{min:number,max:number}} | {type:'color',value:string}
 export default function Filters() {
     const { setDisplayShoes} = useCart();
     const [filters, setFilters] = useState<Filter[]>([])
@@ -113,6 +114,9 @@ export default function Filters() {
             }
             if(filter.type === 'price'){
                 filteredShoes = filteredShoes.filter(shoe => shoe.price >= filter.value.min && shoe.price <= filter.value.max)
+            }
+            if(filter.type === 'color'){
+                filteredShoes = filteredShoes.filter(shoe => shoe.colors.includes(filter.value))
             }
         })
         setDisplayShoes(filteredShoes)
@@ -223,15 +227,15 @@ export default function Filters() {
                             style={{ willChange: 'transform, opacity' }}
                             >
                             {
-                                colors.map((color) => (
+                                colors.map((color) =>(
                                     <motion.button
+                                        onClick={() => handleFilterChange({ type: 'color', value: getColorKey(color) })}
                                         key={color}
                                         variants={colorButtonVariants}
                                         whileHover={{ scale: 1.15, transition: { duration: 0.2 } }}
                                         whileTap={{ scale: 0.9 }}
                                         style={{ backgroundColor: color, willChange: 'transform' }}
-                                        className="h-5 w-5 rounded-full"
-                                    />
+                                        className={`h-5 w-5 rounded-full ${isFilterOn('color', getColorKey(color)) && 'border-4 border-white'}`}/>
                                 ))
                             }
                             </motion.ul>

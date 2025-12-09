@@ -1,6 +1,8 @@
 // Static shoe data for Nike e-commerce
 // Each shoe object includes: name, description, colors, price, gender ('men'|'women'|'both').
 
+import { object } from "motion/react-client"
+
 export type Gender = 'men' | 'women' | 'both'
 
 export interface Shoe {
@@ -185,30 +187,30 @@ export const shoes: Shoe[] = [
   },
   {
     name: "Air Pegasus '89",
-    description: "The Air Pegasus '89 offers stylish design with pruple, black and everyday comfort.",
-    colors: ['pruple', 'black'],
+    description: "The Air Pegasus '89 offers stylish design with purple, black and everyday comfort.",
+    colors: ['purple', 'black'],
     price: 129,
     gender: 'both',
     src: "/assets/img/U-AIR-PEGASUS-'89-pruple-black.avif",
     id: "air-pegasus-'89"
   },
   {
-    name: 'Dunk Low',
-    description: 'The Dunk Low offers stylish design with black, blue, purple and everyday comfort.',
+    name: 'Dunk Low Retro',
+    description: 'The Dunk Low Retro offers stylish design with black, blue, purple and everyday comfort.',
     colors: ['black', 'blue', 'purple'],
     price: 174,
     gender: 'both',
     src: '/assets/img/U-DUNK-LOW-RETRO-black-blue-purple.avif',
-    id: 'dunk-low'
+    id: 'dunk-low-retro'
   },
   {
-    name: 'Dunk Low',
-    description: 'The Dunk Low offers stylish design with beige, white and everyday comfort.',
+    name: 'Dunk Low SE',
+    description: 'The Dunk Low SE offers stylish design with beige, white and everyday comfort.',
     colors: ['beige', 'white'],
     price: 168,
     gender: 'both',
     src: '/assets/img/U-DUNK-LOW-RETRO-SE-beige-white.avif',
-    id: 'dunk-low'
+    id: 'dunk-low-se'
   },
   {
     name: 'Zoom Vomero 5',
@@ -314,6 +316,14 @@ const COLOR_MAP: Record<string, { name: string; css: string }> = {
 
 export const colors = Array.from(new Set(shoes.flatMap(shoe => shoe.colors))).map(color => COLOR_MAP[color]?.css || color)
 export const getColor = (color: string) => COLOR_MAP[color]?.css || color
+export const resortColor = (css:string) => {
+  const color = Object.values(COLOR_MAP).find((color) => color.css === css)
+  return color?.name || css
+}
 
+export const getColorKey = (css: string) => {
+  const colorKey = Object.keys(COLOR_MAP).find(key => COLOR_MAP[key].css === css);
+  return colorKey || css;
+}
 export default shoes
 
