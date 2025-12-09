@@ -8,7 +8,7 @@ This project showcases real frontend development practices including advanced fi
 
 ## 🚀 Live Demo
 
-(https://nike-e-commerce-gtzgmr6tj-mhmd-ahos-projects.vercel.app/)
+(https://nike-e-commerce-flax.vercel.app/)
 
 
 ## ✨ Features
