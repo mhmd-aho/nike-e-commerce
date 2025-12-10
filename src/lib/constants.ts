@@ -1,7 +1,6 @@
 // Static shoe data for Nike e-commerce
 // Each shoe object includes: name, description, colors, price, gender ('men'|'women'|'both').
 
-import { object } from "motion/react-client"
 
 export type Gender = 'men' | 'women' | 'both'
 
