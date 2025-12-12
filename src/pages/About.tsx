@@ -1,8 +1,7 @@
-import Navbar from "../components/Navbar";
+import { motion } from "motion/react";
 export default function About() {
     return (
-        <section className="bg-black min-h-screen w-full flex flex-col gap-6 sm:px-2 px-1">
-            <Navbar />
+        <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{duration:0.5,ease:'easeOut'}} className="bg-black min-h-screen w-full flex flex-col gap-6 sm:px-2 px-1">
             <div className="flex-1 flex flex-col justify-center items-center text-white gap-6 px-4">
                 <h1 className="text-4xl font-bold text-center">About This Project</h1>
                 <div className="max-w-2xl text-center space-y-4 text-gray-300">
@@ -22,6 +21,6 @@ export default function About() {
                     </p>
                 </div>
             </div>
-        </section>
+        </motion.section>
     )
 }

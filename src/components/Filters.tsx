@@ -4,21 +4,17 @@ import { useState, useEffect } from "react";
 import type { Shoe } from "../lib/constants";
 import {motion,AnimatePresence} from 'motion/react'
 import { getColorKey } from "../lib/constants";
-const colorsVariants = {
-  showFilters: {
+const colorsFilters={
+  showFilters:{
+    height:'auto',
     transition: {
-      staggerChildren: 0.03,
-      delayChildren: 0.1
+      when: "beforeChildren",
     }
   },
   hideFilters: {
-    transition: {
-      staggerChildren: 0.02,
-      staggerDirection: -1
-    }
+    height:0,
   }
-};
-
+}
 const colorButtonVariants = {
   showFilters: {
     scale: 1,
@@ -41,16 +37,18 @@ const colorButtonVariants = {
 };
 
 const ulVariants = {
+
   showFilters: {
+    height:'auto',
     transition: {
-      staggerChildren: 0.05,
-      delayChildren: 0.08
+      when: "beforeChildren",
+      staggerChildren: 0.15,
     }
   },
   hideFilters: {
+    height:0,
     transition: {
-      staggerChildren: 0.03,
-      staggerDirection: -1
+      staggerChildren: 0,
     }
   }
 };
@@ -68,11 +66,6 @@ const liVariants = {
   hideFilters: {
     y: -10,
     opacity: 0,
-    transition: {
-      type: "spring" as const,
-      stiffness: 350,
-      damping: 20
-    }
   }
 };
 
@@ -151,7 +144,7 @@ export default function Filters() {
                         {openSort && (
                             <motion.ul
                             variants={ulVariants}
-                            initial="hideFilters"
+                            initial={false}
                             animate="showFilters"
                             exit="hideFilters"
                             className="flex flex-col gap-1 font-inter text-sm text-white/80 overflow-hidden"
@@ -185,7 +178,7 @@ export default function Filters() {
                     {openGender && (
                         <motion.ul
                         variants={ulVariants}
-                        initial="hideFilters"
+                        initial={false}
                         animate="showFilters"
                         exit="hideFilters"
                         className="flex flex-col gap-1 font-inter text-sm text-white/80 overflow-hidden"
@@ -219,8 +212,8 @@ export default function Filters() {
                     {
                         openColor && (
                             <motion.ul
-                            variants={colorsVariants}
-                            initial="hideFilters"
+                            variants={colorsFilters}
+                            initial={false}
                             animate="showFilters"
                             exit="hideFilters"
                             className="flex flex-wrap gap-2 w-3/4"
@@ -232,7 +225,7 @@ export default function Filters() {
                                         onClick={() => handleFilterChange({ type: 'color', value: getColorKey(color) })}
                                         key={color}
                                         variants={colorButtonVariants}
-                                        whileHover={{ scale: 1.15, transition: { duration: 0.2 } }}
+                                        whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
                                         whileTap={{ scale: 0.9 }}
                                         style={{ backgroundColor: color, willChange: 'transform' }}
                                         className={`h-5 w-5 rounded-full ${isFilterOn('color', getColorKey(color)) && 'border-4 border-white'}`}/>
@@ -250,7 +243,7 @@ export default function Filters() {
                             openPrice && (
                                 <motion.ul
                                 variants={ulVariants}
-                                initial="hideFilters"
+                                initial={false}
                                 animate="showFilters"
                                 exit="hideFilters"
                                 className="flex flex-col gap-1 font-inter text-sm text-white/80"

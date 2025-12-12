@@ -173,7 +173,7 @@ export const shoes: Shoe[] = [
     price: 185,
     gender: 'both',
     src: '/assets/img/U-AIR-JORDAN-4-RETRO-beige-white.avif',
-    id: 'air-jordan-4'
+    id: 'air-jordan-4-beige'
   },
   {
     name: 'Air Max Plus G',
@@ -227,7 +227,7 @@ export const shoes: Shoe[] = [
     price: 158,
     gender: 'women',
     src: '/assets/img/W-Air-Force-1-Shadow-pink-babyBlue-yellow-girl.webp',
-    id: 'air-force-1'
+    id: 'air-force-1-pink'
   },
   {
     name: 'Air Jordan 3',

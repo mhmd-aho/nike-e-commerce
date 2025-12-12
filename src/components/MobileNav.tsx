@@ -34,13 +34,13 @@ const liVariants = {
       }
     }
   };
-export default function MobileNav() {
+export default function MobileNav({setIsMobileNavOpen}: {setIsMobileNavOpen: (value: boolean) => void}) {
     return (
         <nav className="p-2 h-full bg-white ">
             <motion.ul variants={navVariants} initial="hideNav" animate="showNav" className="flex flex-col gap-2 text-2xl text-black font-inter">
-                <motion.li variants={liVariants}><Link to="/">Home</Link></motion.li>
-                <motion.li variants={liVariants}><Link to="/shop">Shop</Link></motion.li>
-                <motion.li variants={liVariants}><Link to="/about">About</Link></motion.li>
+                <motion.li variants={liVariants}><Link onClick={()=>setIsMobileNavOpen(false)} to="/">Home</Link></motion.li>
+                <motion.li variants={liVariants}><Link onClick={()=>setIsMobileNavOpen(false)} to="/shop">Shop</Link></motion.li>
+                <motion.li variants={liVariants}><Link onClick={()=>setIsMobileNavOpen(false)} to="/about">About</Link></motion.li>
             </motion.ul>
         </nav>
     )

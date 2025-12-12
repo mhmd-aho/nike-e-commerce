@@ -4,6 +4,7 @@ import Button from "../components/Button";
 import { useMemo, useState } from "react";
 import { useCart } from "../context/UseCart";
 import { useParams } from "react-router-dom";
+import { motion } from "motion/react";
 
 export default function Product() {
     const { cartItems, setCartItems, setIsCartOpen,setFavoriteItems,favoriteItems } = useCart();
@@ -64,8 +65,7 @@ export default function Product() {
         setFavoriteItems(prev => [...prev, shoe])   
     }
     return (
-        <section className="h-[calc(100vh-2.5rem)] lg:h-[calc(100vh-3rem)] sm:h-[calc(150vh-3rem)]  lg:mt-12 mt-10 bg-black overflow-hidden">
-            <Navbar />
+        <motion.section initial={{ opacity: 0,scale:0.9 }} animate={{ opacity: 1,scale:1 }} exit={{ opacity: 0,scale:0.9 }} transition={{duration:0.3,ease:'easeOut'}} className="h-[calc(100vh-2.5rem)] lg:h-[calc(100vh-3rem)] sm:h-[calc(150vh-3rem)]  lg:mt-12 mt-10 bg-black overflow-hidden">
             <div className="relative flex flex-col lg:flex-row justify-center items-center lg:gap-12 h-full">
                 <div className="aspect-square lg:h-96  max-lg:w-full h-auto overflow-hidden">
                     <img className="h-full w-full object-cover object-center" src={shoe.src} alt={shoe.name} />
@@ -111,6 +111,6 @@ export default function Product() {
                     </div>
                 </div>
             </div>
-        </section>
+        </motion.section>
     )
 }

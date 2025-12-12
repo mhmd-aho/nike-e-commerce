@@ -5,22 +5,26 @@ import {motion,AnimatePresence} from 'motion/react';
 
 const popupVariants = {
     showPopup: {
-        opacity:1,
-        y:0,
-        transition:{
-            duration:0.5,
-            ease:[0, 0, 0.58, 1] as const
+        opacity: 1,
+        y: 0,
+        transition: {
+            type: "spring" as const,
+            stiffness: 400,
+            damping: 28,
+            mass: 0.8
         }
     },
     hidePopup: {
-        opacity:0,
-        y:-200,
-        transition:{
-            duration:0.4,
-            ease:[0.42, 0, 1, 1] as const
+        opacity: 0,
+        y: -20,
+        transition: {
+            type: "spring" as const,
+            stiffness: 400,
+            damping: 28,
+            mass: 0.8
         }
-      }
     }
+};
 
 export default function Searchbar({
   isMobile,

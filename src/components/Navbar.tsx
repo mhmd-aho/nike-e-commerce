@@ -96,7 +96,7 @@ export default function Navbar() {
                         <img src="/assets/icons/cart.svg" alt="Shopping Cart" className="sm:h-5 h-4 w-auto" />
                         {
                         cartItems.length > 0 && (
-                            <div  className="sm:w-4 sm:h-4 w-3 h-3 bg-accent rounded-full border-2 border-black absolute sm:-top-1.5 sm:-right-1.5 -top-1 -right-1 flex justify-center items-center ">
+                            <div className="sm:w-4 sm:h-4 w-3 h-3 bg-accent rounded-full border-2 border-black absolute sm:-top-1.5 sm:-right-1.5 -top-1 -right-1 flex justify-center items-center ">
                                 <p className="sm:text-xs text-[8px] font-inter ">{cartItems.length}</p>
                             </div>
                         )
@@ -142,7 +142,7 @@ export default function Navbar() {
                                 className="absolute top-10 right-0 w-full h-[calc(100vh-2rem)] overflow-hidden"
                                 style={{ willChange: 'transform, opacity' }}
                             >
-                                <MobileNav />
+                                <MobileNav setIsMobileNavOpen={setIsMobileNavOpen} />
                             </motion.div>
                         )}
                     </AnimatePresence>

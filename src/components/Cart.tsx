@@ -1,7 +1,6 @@
 import Button from "./Button";
 import { useCart } from "../context/UseCart";
 import { useState } from "react";
-
 export default function Cart() {
     const [isCheckout, setIsCheckout] = useState(false);
     const {cartItems, setCartItems} = useCart();
@@ -57,7 +56,12 @@ export default function Cart() {
                             <h3 className="text-black font-bold">Total</h3>
                             <h4 className="text-black font-bold text-lg">${total.toFixed(2)}</h4>
                         </div>
-                        <Button onClick={()=>{setIsCheckout(true);setCartItems([])}} type="primary">Checkout</Button>
+                        <Button
+                        onClick={()=>{
+                            setTimeout(()=>{
+                                setIsCheckout(true);setCartItems([])
+                            },300)
+                        }} type="primary">Checkout</Button>
                     </div>
                 </>
             )}
