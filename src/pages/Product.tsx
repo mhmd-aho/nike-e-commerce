@@ -1,4 +1,3 @@
-import Navbar from "../components/Navbar";
 import { shoes, getColor } from "../lib/constants";
 import Button from "../components/Button";
 import { useMemo, useState } from "react";
@@ -18,7 +17,6 @@ export default function Product() {
     if (!shoe) {
         return (
             <section className="h-screen bg-black flex justify-center items-center">
-                <Navbar />
                 <h1 className="text-white text-2xl">Product not found</h1>
             </section>
         )
